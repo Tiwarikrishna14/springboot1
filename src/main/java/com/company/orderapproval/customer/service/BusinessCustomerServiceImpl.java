@@ -289,11 +289,31 @@ public class BusinessCustomerServiceImpl implements BusinessCustomerService {
     }
 
     private void enforceBranchScope(Branch branch) {
-        if (!SecurityContextHelper.isSuperAdmin()) {
-            UUID currentBranch = currentBranchId();
-            if (currentBranch != null && !currentBranch.equals(branch.getId())) {
-                throw new ForbiddenException("Cannot access another branch");
+        if (SecurityContextHelper.isSuperAdmin()) {
+            return;
+        }
+        if (SecurityContextHelper.isOrganizationAdmin()) {
+
+            UUID currentOrganizationId =
+                    SecurityContextHelper.getCurrentOrganizationId();
+
+            if (currentOrganizationId == null
+                    || !currentOrganizationId.equals(
+                    branch.getOrganizationId())) {
+                throw new ForbiddenException(
+                        "Cannot access a branch outside your organization");
             }
+
+            return;
+        }
+
+        // All other roles: Own branch only
+        UUID currentBranchId = currentBranchId();
+
+        if (currentBranchId == null
+                || !currentBranchId.equals(branch.getId())) {
+            throw new ForbiddenException(
+                    "Cannot access another branch");
         }
     }
 

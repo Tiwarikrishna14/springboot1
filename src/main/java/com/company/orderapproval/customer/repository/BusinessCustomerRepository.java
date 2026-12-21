@@ -3,7 +3,8 @@ import com.company.orderapproval.customer.entity.BusinessCustomer; import com.co
 public interface BusinessCustomerRepository extends JpaRepository<BusinessCustomer,UUID>{
 
  Optional<BusinessCustomer> findByBranchIdAndCustomerCode(UUID branchId,String code);
- Optional<BusinessCustomerStatus> findStatusByBranchIdAndCustomerCode(UUID branchId,String code);
+ @Query("select c.status from BusinessCustomer c where c.branchId=:branchId and c.customerCode=:code")
+ Optional<BusinessCustomerStatus> findStatusByBranchIdAndCustomerCode(@Param("branchId") UUID branchId,@Param("code") String code);
  Optional<BusinessCustomer> findByCustomerCodeIgnoreCase(String customerCode);
  boolean existsByBranchIdAndCustomerCodeAndIdNot(UUID branchId,String code,UUID id);
  long countByBranchId(UUID branchId);

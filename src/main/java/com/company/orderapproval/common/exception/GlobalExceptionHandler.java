@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
+import java.sql.SQLException;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -23,6 +24,8 @@ import lombok.extern.slf4j.Slf4j;
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
+
+    private static final String ORDER_ITEM_PRODUCT_FOREIGN_KEY = "order_items_product_id_fkey";
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiResponse<Void>> handleMethodArgumentNotValid(MethodArgumentNotValidException ex) {
@@ -88,7 +91,30 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ApiResponse<Void>> handleDataIntegrity(DataIntegrityViolationException ex) {
-        return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiResponse.failure("Data conflict"));
+        String message = isProductReferencedByOrder(ex)
+                ? "This product is associated with an existing order and cannot be deleted."
+                : "Data conflict";
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiResponse.failure(message));
+    }
+
+    private boolean isProductReferencedByOrder(Throwable ex) {
+        Throwable current = ex;
+        while (current != null) {
+            if (current instanceof SQLException sqlException
+                    && "23503".equals(sqlException.getSQLState())
+                    && containsOrderItemProductConstraint(sqlException.getMessage())) {
+                return true;
+            }
+            if (containsOrderItemProductConstraint(current.getMessage())) {
+                return true;
+            }
+            current = current.getCause();
+        }
+        return false;
+    }
+
+    private boolean containsOrderItemProductConstraint(String message) {
+        return message != null && message.contains(ORDER_ITEM_PRODUCT_FOREIGN_KEY);
     }
 
     @ExceptionHandler(Exception.class)

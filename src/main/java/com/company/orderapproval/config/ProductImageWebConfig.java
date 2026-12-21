@@ -13,6 +13,10 @@ public class ProductImageWebConfig implements WebMvcConfigurer {
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        if (!"local".equals(productImageProperties.provider())) {
+            return;
+        }
+
         String resourceLocation = productImageProperties.uploadPath().toUri().toString();
         if (!resourceLocation.endsWith("/")) {
             resourceLocation += "/";

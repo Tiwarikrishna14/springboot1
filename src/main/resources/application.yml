@@ -66,9 +66,18 @@ app:
     access-expiration-seconds: ${JWT_ACCESS_EXPIRATION:900}
     refresh-expiration-seconds: ${JWT_REFRESH_EXPIRATION:604800}
   cors:
-    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8080, http://198.38.86.10:5173}
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8080, http://198.38.86.10:5173} rha jao
   password-reset:
     base-url: ${PASSWORD_RESET_BASE_URL:http://localhost:5173/reset-password}
   product-images:
+    # Supported values: supabase, local.
+    provider: ${PRODUCT_IMAGE_STORAGE_PROVIDER:supabase}
     upload-dir: ${PRODUCT_IMAGE_UPLOAD_DIR:uploads/products}
     path-prefix: /uploads/products
+
+    public-url-base: ${SUPABASE_PUBLIC_URL:https://bunoceaaawmrgpnokwul.supabase.co}
+    supabase-url: ${SUPABASE_URL:https://bunoceaaawmrgpnokwul.storage.supabase.co/storage/v1/s3}
+    supabase-bucket: ${SUPABASE_PRODUCT_IMAGE_BUCKET:product-images}
+    supabase-region: ${SUPABASE_REGION:ap-northeast-1}
+    supabase-access-key: ${SUPABASE_ACCESS_KEY:04e36edfc95d2adad3dc9156168e09c1}
+    supabase-secret-key: ${SUPABASE_SECRET_KEY:b93150cdad02dcdaa04d45c35f71c13ddab9121f1b016d2aa190a7db7094850c}

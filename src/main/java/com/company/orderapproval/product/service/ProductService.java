@@ -221,7 +221,7 @@ public class ProductService {
                 mapping.getProductName(),
                 product.getUom(),
                 product.getUnitRate(),
-                product.getImagePath(),
+                ProductImageUrls.normalize(product.getImagePath()),
                 mapping.getStatus()
         );
     }

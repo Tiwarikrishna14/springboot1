@@ -1,0 +1,60 @@
+@baseUrl = http://localhost:8080
+@token = REPLACE_WITH_TEST_ACCESS_TOKEN
+@branchId = REPLACE_WITH_TEST_BRANCH_UUID
+
+### Creates customer and locations together; expect 201
+POST {{baseUrl}}/api/v1/business-customers/with-locations
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "branchId": "{{branchId}}",
+  "customer": {
+    "no": "CUST-001",
+    "name": "ABC Trading",
+    "address": "12 Main Road",
+    "address2": "Second Floor",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "postalCode": "400001",
+    "stateCode": "MH",
+    "phoneNo": "9876543210",
+    "opsRep": "Operations Team",
+    "salesCode": "SALES-01",
+    "email": "customer@example.com",
+    "contactPersonPhoneNo": "9876543211"
+  },
+  "locations": [
+    {
+      "locationCode": "LOC-001",
+      "locationName": "Mumbai Warehouse",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "address": "20 Warehouse Road",
+      "permanentAddress": "20 Warehouse Road",
+      "correspondingAddress": "25 Billing Road",
+      "sameAsPermanentAddress": false,
+      "pincode": "400002",
+      "customerPostingGroup": "DOMESTIC",
+      "genBusinessPostingGroup": "RETAIL",
+      "paymentTerm": "NET30",
+      "gsnNo": "GSN-001",
+      "customerGroupCode": "GROUP-A"
+    }
+  ]
+}
+
+> {%
+  client.test("Customer and locations are returned", function () {
+    client.assert(response.status === 201, "Expected HTTP 201");
+    client.assert(response.body.success === true, "Expected success");
+    const result = response.body.data;
+    client.assert(result.customer.no === "CUST-001", "Customer number must round-trip");
+    client.assert(result.customer.address2 === "Second Floor", "Address2 must round-trip");
+    client.assert(result.customer.stateCode === "MH", "State code must round-trip");
+    client.assert(result.locations.length === 1, "Expected one location");
+    client.assert(result.locations[0].businessCustomerId === result.customer.id, "Location must belong to the new customer");
+    client.assert(result.locations[0].paymentTerm === "NET30", "Payment term must round-trip");
+    client.assert(result.locations[0].gsnNo === "GSN-001", "GSN number must round-trip");
+  });
+%}

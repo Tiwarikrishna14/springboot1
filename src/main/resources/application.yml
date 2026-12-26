@@ -54,6 +54,9 @@ management:
       probes:
         enabled: true
 
+
+
+
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
@@ -66,7 +69,7 @@ app:
     access-expiration-seconds: ${JWT_ACCESS_EXPIRATION:900}
     refresh-expiration-seconds: ${JWT_REFRESH_EXPIRATION:604800}
   cors:
-    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8080, http://198.38.86.10:5173} rha jao
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173,http://localhost:8080, http://198.38.86.10:5173}
   password-reset:
     base-url: ${PASSWORD_RESET_BASE_URL:http://localhost:5173/reset-password}
   product-images:

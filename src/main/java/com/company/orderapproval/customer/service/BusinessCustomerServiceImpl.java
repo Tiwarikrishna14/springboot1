@@ -150,6 +150,11 @@ public class BusinessCustomerServiceImpl implements BusinessCustomerService {
         customer.setPincode(request.pincode());
         customer.setEmail(request.email());
         customer.setPhone(request.phone());
+        customer.setAddress2(request.address2());
+        customer.setStateCode(request.stateCode());
+        customer.setOpsRep(request.opsRep());
+        customer.setSalesCode(request.salesCode());
+        customer.setContactPersonPhoneNo(request.contactPersonPhoneNo());
         customer.setCreatedBy(SecurityContextHelper.getCurrentUserId());
         customer.setUpdatedBy(SecurityContextHelper.getCurrentUserId());
         repo.save(customer);
@@ -167,6 +172,11 @@ public class BusinessCustomerServiceImpl implements BusinessCustomerService {
         customer.setPincode(request.pincode());
         customer.setEmail(request.email());
         customer.setPhone(request.phone());
+        customer.setAddress2(request.address2());
+        customer.setStateCode(request.stateCode());
+        customer.setOpsRep(request.opsRep());
+        customer.setSalesCode(request.salesCode());
+        customer.setContactPersonPhoneNo(request.contactPersonPhoneNo());
         customer.setStatus(request.status());
         customer.setUpdatedBy(SecurityContextHelper.getCurrentUserId());
         repo.save(customer);
@@ -356,7 +366,12 @@ public class BusinessCustomerServiceImpl implements BusinessCustomerService {
                 customer.getPhone(),
                 customer.getStatus(),
                 customer.getCreatedAt(),
-                customer.getUpdatedAt()
+                customer.getUpdatedAt(),
+                customer.getAddress2(),
+                customer.getStateCode(),
+                customer.getOpsRep(),
+                customer.getSalesCode(),
+                customer.getContactPersonPhoneNo()
         );
     }
 }

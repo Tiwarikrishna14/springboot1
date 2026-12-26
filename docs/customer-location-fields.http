@@ -1,0 +1,89 @@
+@baseUrl = http://localhost:8080
+@token = REPLACE_WITH_TEST_ACCESS_TOKEN
+@branchId = REPLACE_WITH_TEST_BRANCH_UUID
+@customerId = REPLACE_WITH_TEST_CUSTOMER_UUID
+@locationId = REPLACE_WITH_TEST_LOCATION_UUID
+
+### Create customer: expect 201 and the new field names in data
+POST {{baseUrl}}/api/v1/business-customers?branchId={{branchId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "no": "FIELD-TEST-001",
+  "name": "Field test customer",
+  "address": "1 Test Road",
+  "address2": "Floor 2",
+  "city": "Mumbai",
+  "postalCode": "400001",
+  "stateCode": "MH",
+  "phoneNo": "12345",
+  "opsRep": "Operations",
+  "salesCode": "S01",
+  "email": "fields@example.com",
+  "contactPersonPhoneNo": "67890"
+}
+
+### Update customer: expect 200; GET should retain the new values
+PUT {{baseUrl}}/api/v1/business-customers/{{customerId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Updated field test customer",
+  "address2": "Floor 3",
+  "stateCode": "MH",
+  "postalCode": "400002",
+  "phoneNo": "23456",
+  "opsRep": "Updated operations",
+  "salesCode": "S02",
+  "contactPersonPhoneNo": "78901",
+  "status": "ACTIVE"
+}
+
+### Read persisted customer fields
+GET {{baseUrl}}/api/v1/business-customers/{{customerId}}
+Authorization: Bearer {{token}}
+
+### Required-field validation: expect 400 for address2 and stateCode
+POST {{baseUrl}}/api/v1/business-customers?branchId={{branchId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"no":"INVALID-FIELD-TEST","name":"Missing required fields"}
+
+### Create location: expect 201 with all five additional fields
+POST {{baseUrl}}/api/v1/business-customer-locations?businessCustomerId={{customerId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "locationCode": "FIELD-LOCATION-001",
+  "locationName": "Test warehouse",
+  "city": "Mumbai",
+  "customerPostingGroup": "DOMESTIC",
+  "genBusinessPostingGroup": "RETAIL",
+  "paymentTerm": "NET30",
+  "gsnNo": "GSN001",
+  "customerGroupCode": "GROUP1"
+}
+
+### Update location: expect 200 with NET60 payment term
+PUT {{baseUrl}}/api/v1/business-customer-locations/{{locationId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "locationName": "Test warehouse",
+  "city": "Mumbai",
+  "customerPostingGroup": "DOMESTIC",
+  "genBusinessPostingGroup": "RETAIL",
+  "paymentTerm": "NET60",
+  "gsnNo": "GSN001",
+  "customerGroupCode": "GROUP1",
+  "status": "ACTIVE"
+}
+
+### Read persisted location fields
+GET {{baseUrl}}/api/v1/business-customer-locations/{{locationId}}
+Authorization: Bearer {{token}}

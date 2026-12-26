@@ -112,6 +112,11 @@ public class BusinessCustomerLocationServiceImpl implements BusinessCustomerLoca
         applyRequest(location, request.locationName(), request.city(), request.state(), request.address(),
                 request.permanentAddress(), request.correspondingAddress(), request.sameAsPermanentAddress(),
                 request.pincode());
+        location.setCustomerPostingGroup(request.customerPostingGroup());
+        location.setGenBusinessPostingGroup(request.genBusinessPostingGroup());
+        location.setPaymentTerm(request.paymentTerm());
+        location.setGsnNo(request.gsnNo());
+        location.setCustomerGroupCode(request.customerGroupCode());
         repo.save(location);
         return response(location);
     }
@@ -125,6 +130,11 @@ public class BusinessCustomerLocationServiceImpl implements BusinessCustomerLoca
         applyRequest(location, request.locationName(), request.city(), request.state(), request.address(),
                 request.permanentAddress(), request.correspondingAddress(), request.sameAsPermanentAddress(),
                 request.pincode());
+        location.setCustomerPostingGroup(request.customerPostingGroup());
+        location.setGenBusinessPostingGroup(request.genBusinessPostingGroup());
+        location.setPaymentTerm(request.paymentTerm());
+        location.setGsnNo(request.gsnNo());
+        location.setCustomerGroupCode(request.customerGroupCode());
         location.setStatus(request.status());
         repo.save(location);
         return response(location);
@@ -240,7 +250,12 @@ public class BusinessCustomerLocationServiceImpl implements BusinessCustomerLoca
                 location.getPincode(),
                 location.getStatus(),
                 location.getCreatedAt(),
-                location.getUpdatedAt()
+                location.getUpdatedAt(),
+                location.getCustomerPostingGroup(),
+                location.getGenBusinessPostingGroup(),
+                location.getPaymentTerm(),
+                location.getGsnNo(),
+                location.getCustomerGroupCode()
         );
     }
 
